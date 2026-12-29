@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algo Lab - DSA Visualizer by Sparsh Shukla</title>
+<meta name="description" content="Step through sorting, searching, graph and tree algorithms with the matching Java code beside every animation. No sign-up, nothing to install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070712'/%3E%3Crect x='6' y='14' width='4' height='12' fill='%2322d3ee'/%3E%3Crect x='14' y='8' width='4' height='18' fill='%23a78bfa'/%3E%3Crect x='22' y='17' width='4' height='9' fill='%23f472b6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#stage-title">Skip to the visualizer</a>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-text">ALGO<strong>LAB</strong></span>
+  </div>
+  <nav class="top-links" aria-label="More from Sparsh">
+    <a href="https://github.com/the-sparsh-shukla" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/the-sparsh-shukla/dsa-visualizer" target="_blank" rel="noopener">This repo</a>
+    <a href="https://the-sparsh-shukla.github.io/" target="_blank" rel="noopener">Portfolio</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Sorting - Searching - Traversal</p>
+    <h1>See the algorithm<br><span>actually happen.</span></h1>
+    <p class="hero-sub">Pick an algorithm, press play, then step through it one move at a time.
+      The Java solution sits right beside the animation, with the current line lit up as it runs,
+      so the code and the picture never drift apart.</p>
+    <ul class="hero-chips" aria-label="Highlights">
+      <li>10 algorithms</li><li>Step forward and back</li><li>Java + complexity</li><li>Works on mobile</li><li>No install</li>
+    </ul>
+  </section>
+
+  <section class="picker" aria-label="Choose an algorithm">
+    <div class="picker-head">
+      <h2 id="stage-title" tabindex="-1">Choose an algorithm</h2>
+      <p>Keyboard: <kbd>Space</kbd> play / pause, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> step, <kbd>R</kbd> restart.</p>
+    </div>
+    <div id="algo-tabs" class="tabs" role="tablist" aria-label="Algorithms"></div>
+  </section>
+
+  <section class="lab">
+    <div class="stage panel">
+      <div class="stage-head">
+        <div>
+          <h2 id="algo-title">Bubble Sort</h2>
+          <p id="algo-blurb" class="blurb"></p>
+        </div>
+        <div class="complexity" aria-label="Time and space complexity">
+          <div><span>Best</span><strong id="c-best">O(n)</strong></div>
+          <div><span>Average</span><strong id="c-avg">O(n^2)</strong></div>
+          <div><span>Worst</span><strong id="c-worst">O(n^2)</strong></div>
+          <div><span>Space</span><strong id="c-space">O(1)</strong></div>
+        </div>
+      </div>
+
+      <div id="bars" class="bars" role="img" aria-label="Animated bars for the current step"></div>
+      <div id="svg-stage" class="svg-stage" hidden></div>
+
+      <p id="step-message" class="step-message" aria-live="polite"></p>
+      <div class="progress-row">
+        <span id="step-counter" class="counter">Step 1 of 1</span>
+        <progress id="step-progress" max="1" value="0" aria-label="Progress through the algorithm"></progress>
+      </div>
+
+      <div class="controls" aria-label="Playback controls">
+        <button id="btn-restart" type="button" aria-label="Restart from the first step">&#8635;<span>Restart</span></button>
+        <button id="btn-back" type="button" aria-label="Step back">&#9664;&#9664;<span>Back</span></button>
+        <button id="btn-play" type="button" class="primary" aria-label="Play" aria-pressed="false"><span id="play-icon">&#9654;</span><span id="play-label">Play</span></button>
+        <button id="btn-step" type="button" aria-label="Step forward">&#9654;&#9654;<span>Step</span></button>
+        <button id="btn-shuffle" type="button" aria-label="New random array">&#8646;<span>Shuffle</span></button>
+      </div>
+
+      <div class="sliders">
+        <label class="slider">
+          <span>Speed <output id="speed-out" for="speed">1x</output></span>
+          <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" aria-label="Animation speed">
+        </label>
+        <label class="slider" id="size-wrap">
+          <span>Array size <output id="size-out" for="size">18</output></span>
+          <input id="size" type="range" min="6" max="42" step="2" value="18" aria-label="Array size">
+        </label>
+        <label class="slider" id="target-wrap" hidden>
+          <span>Find this value</span>
+          <input id="target" type="number" min="1" max="99" value="42" aria-label="Value to search for">
+        </label>
+      </div>
+
+      <ul class="legend" aria-label="Colour legend">
+        <li><i class="lg lg-base"></i>value</li>
+        <li><i class="lg lg-compare"></i>comparing</li>
+        <li><i class="lg lg-swap"></i>swapping / moving</li>
+        <li><i class="lg lg-sorted"></i>final place</li>
+        <li><i class="lg lg-found"></i>found</li>
+      </ul>
+    </div>
+
+    <aside class="code-panel panel" aria-label="Java solution">
+      <div class="code-head">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="code-file">BubbleSort.java</span>
+        <span class="code-tag">Java</span>
+      </div>
+      <pre id="code-view" tabindex="0" aria-label="Java code for the selected algorithm"></pre>
+      <p class="code-note">The highlighted line is the one running at the current step. Step back and it winds back with the animation.</p>
+    </aside>
+  </section>
+
+  <section class="how panel">
+    <h2>How to use it</h2>
+    <ol>
+      <li><strong>Pick</strong> an algorithm above. Sorting and searching animate bars; BFS, DFS and the BST animate the structure itself.</li>
+      <li><strong>Play</strong> it once at a comfortable speed to get the shape of it.</li>
+      <li><strong>Step</strong> through slowly and watch the message under the stage explain each comparison, swap or visit.</li>
+      <li><strong>Read the Java</strong> on the right while the highlighted line moves - that link is the whole point.</li>
+      <li><strong>Shuffle</strong> for a new array, or change the size and target value, then run it again.</li>
+    </ol>
+  </section>
+
+  <section class="why panel">
+    <h2>Why I built this</h2>
+    <p>I kept memorising Big-O tables for algorithms I could not really picture. Watching bars move helped, but the code was always on another tab, so the picture and the pseudocode never lined up. Algo Lab keeps them on one screen: the animation, a plain-English note for the current step, and the exact Java line being executed. Built with plain HTML, CSS and JavaScript - no framework and no build step - mostly for myself before DSA placement practice, shared in case it helps someone else in the same spot.</p>
+    <p class="sign">- Sparsh Shukla, B.Tech CSE (2nd year), GLA University</p>
+  </section>
+</main>
+
+<footer>
+  <p>Algo Lab by <a href="https://github.com/the-sparsh-shukla" target="_blank" rel="noopener">Sparsh Shukla</a> - plain HTML/CSS/JS, no dependencies. Run it locally by opening <code>index.html</code>.</p>
+</footer>
+
+<script src="algorithms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

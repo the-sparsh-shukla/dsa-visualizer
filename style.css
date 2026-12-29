@@ -173,6 +173,7 @@ progress::-moz-progress-bar{background:linear-gradient(90deg,var(--cyan),var(--v
 
 .how,.why{margin-top:18px;padding:24px 26px}
 .how h2,.why h2{font-family:Orbitron,Inter,sans-serif;margin:0 0 14px;font-size:1.15rem;letter-spacing:.04em}
+.why h3{font-family:Orbitron,Inter,sans-serif;margin:16px 0 8px;font-size:.95rem;letter-spacing:.04em}
 .how ol{margin:0;padding-left:22px;color:var(--muted);line-height:1.7}
 .how strong{color:var(--text)}
 .why p{color:var(--muted);line-height:1.75;margin:0 0 12px}

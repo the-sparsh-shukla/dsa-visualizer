@@ -74,10 +74,30 @@ node tests/check.mjs
 
 ## Why I built it
 
-I am a 2nd-year B.Tech CSE student practising DSA in Java, one solved problem a day. Big-O tables were not
-sticking because I could not picture the processes. So I built the visualizer I wanted: animations I could
-step through at my own speed, with the Java right there. Posting it in case it helps anyone else learning
-the same way. Corrections and suggestions are welcome - open an issue or a PR.
+I practice DSA in Java almost every day and also for placement revision. I could say the time complexity of
+merge sort or binary search without thinking much. But if I had to explain what was actually happening
+step by step, I got stuck.
+
+That is mainly why I made this. I wanted to see the algorithm move and read the Java code in the same
+place. No switching tabs every minute. The line that is running gets highlighted so I can follow it easily.
+
+The step back button is the part I use the most. I play it once fast to get the basic idea. Then I go
+slow and step back whenever I miss a swap or a queue move instead of restarting everything.
+
+I built it with plain HTML, CSS and JavaScript. There is nothing to install. It works on my phone also,
+which is where I usually check small things.
+
+## How I use it
+
+Before solving questions I run one algorithm and try to guess the next step before pressing forward.
+If I cannot guess it then I know that part is not clear to me yet. It is a small check but it helps.
+
+## Still missing
+
+Heap sort and DP are not added yet. I will add them when I revise those topics properly. If any step
+looks confusing, please tell me. I am still learning too.
+
+- Sparsh Shukla, B.Tech CSE (2nd year)
 
 ## License
 

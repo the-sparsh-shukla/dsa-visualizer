@@ -95,8 +95,7 @@
     codeEl.innerHTML = lines.map(function (l, i) {
       return '<span class="code-line' + (i === active ? " active" : "") + '"><span class="ln">' + (i + 1) + '</span>' + esc(l) + "</span>";
     }).join("");
-    var el = codeEl.querySelector(".code-line.active");
-    if (el) el.scrollIntoView({ block: "nearest" });
+    /* deliberately no scrollIntoView: stepping should not jump the page */
   }
 
   function render() {
